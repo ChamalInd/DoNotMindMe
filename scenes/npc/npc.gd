@@ -2,13 +2,24 @@ extends Area2D
 
 enum EnemyState { Patrolling, Searching, Chasing }
 
-@export var speed: float = 80.0
+const SPEEDS: Dictionary[EnemyState, float] = {
+		EnemyState.Patrolling: 60.0,
+		EnemyState.Searching: 80.0,
+		EnemyState.Chasing: 90.0
+}
+
+const FOV_ANGLES: Dictionary[EnemyState, float] = {
+		EnemyState.Patrolling: 60.0,
+		EnemyState.Searching: 90.0,
+		EnemyState.Chasing: 120.0
+}
+
 @export var patrol_points: Node2D
 
 @onready var player_detect: RayCast2D = $PlayerDetect
 @onready var nav_agent: NavigationAgent2D = $NavAgent
-@onready var label: Label = $CanvasLayer/Label
 @onready var gasp_sound: AudioStreamPlayer2D = $GaspSound
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
 var _patrol_points: Array[Vector2] = []
@@ -41,10 +52,6 @@ func _physics_process(delta: float) -> void:
 	process_behaviour()
 	update_movement(delta)
 	update_raycast()
-	
-	label.text = "See pl: %s\n" % can_see_player()
-	label.text += "FOV: %.1f\n" % fov_angle()
-	label.text += "State: %s" % EnemyState.keys()[_current_state]
 
 
 func update_raycast() -> void:
@@ -56,7 +63,7 @@ func update_movement(delta: float) -> void:
 	
 	var npp: Vector2 = nav_agent.get_next_path_position()
 	var dir: Vector2 = global_position.direction_to(npp)
-	position += dir * speed * delta
+	position += dir * SPEEDS[_current_state] * delta
 	rotation = dir.angle()
 		
 		
@@ -86,6 +93,7 @@ func process_searching() -> void:
 func process_chasing() -> void:
 	nav_agent.target_position = _player_ref.global_position
 
+
 func process_behaviour() -> void:
 	match _current_state:
 		EnemyState.Patrolling:
@@ -97,7 +105,7 @@ func process_behaviour() -> void:
 
 
 func can_see_player() -> bool:
-	return player_detect.get_collider() is Player and abs(fov_angle()) < 60.0
+	return player_detect.get_collider() is Player and abs(fov_angle()) < FOV_ANGLES[_current_state]
 
 
 func fov_angle() -> float:
@@ -111,5 +119,11 @@ func change_state(new_state: EnemyState) -> void:
 	if new_state == _current_state: return
 	
 	_current_state = new_state
-	if _current_state == EnemyState.Chasing:
-		gasp_sound.play()
+	match _current_state:
+		EnemyState.Chasing:
+			gasp_sound.play()
+			animation_player.play("chasing")
+		EnemyState.Searching:
+			animation_player.play("searching")
+		EnemyState.Patrolling:
+			animation_player.play("RESET")
