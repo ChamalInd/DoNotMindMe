@@ -15,11 +15,14 @@ const FOV_ANGLES: Dictionary[EnemyState, float] = {
 }
 
 @export var patrol_points: Node2D
+@export var bullet_scene: PackedScene
 
 @onready var player_detect: RayCast2D = $PlayerDetect
 @onready var nav_agent: NavigationAgent2D = $NavAgent
 @onready var gasp_sound: AudioStreamPlayer2D = $GaspSound
+@onready var shoot_sound: AudioStreamPlayer2D = $ShootSound
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var shooter_timer: Timer = $ShooterTimer
 
 
 var _patrol_points: Array[Vector2] = []
@@ -127,3 +130,17 @@ func change_state(new_state: EnemyState) -> void:
 			animation_player.play("searching")
 		EnemyState.Patrolling:
 			animation_player.play("RESET")
+
+
+func shoot() -> void:
+	if _current_state != EnemyState.Chasing: return
+	shoot_sound.play()
+	var bullet: Bullet = bullet_scene.instantiate()
+	bullet.global_position = global_position
+	bullet.setup_bullet(global_position.direction_to(_player_ref.global_position))
+	get_tree().current_scene.add_child.call_deferred(bullet)
+
+
+func _on_shooter_timer_timeout() -> void:
+	shooter_timer.wait_time = randf_range(1.5, 3.0)
+	shoot()

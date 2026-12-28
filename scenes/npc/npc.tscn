@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://cdthn0cie3d5j" path="res://scenes/npc/npc.gd" id="1_pcwmf"]
 [ext_resource type="Texture2D" uid="uid://stk0yuourdif" path="res://assets/images/soldier1_gun.png" id="1_sspvn"]
 [ext_resource type="Texture2D" uid="uid://d2msc0fhq83y" path="res://assets/images/Dot.png" id="2_ay68w"]
+[ext_resource type="PackedScene" uid="uid://bl3aa5twetsum" path="res://scenes/bullet/bullet.tscn" id="2_p70cs"]
 [ext_resource type="AudioStream" uid="uid://bvfa7syt84f4q" path="res://assets/sounds/gasp1.wav" id="3_woxlu"]
 [ext_resource type="AudioStream" uid="uid://cp7nn3wwabjas" path="res://assets/sounds/gasp2.wav" id="4_ay68w"]
 [ext_resource type="AudioStream" uid="uid://b1hfk7f3ffmlo" path="res://assets/sounds/gasp3.wav" id="5_evswx"]
+[ext_resource type="AudioStream" uid="uid://catrbaguvetwp" path="res://assets/sounds/sfx_wpn_laser2.wav" id="7_evswx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2vina"]
 radius = 11.0
@@ -74,6 +76,7 @@ _data = {
 
 [node name="NPC" type="Area2D" unique_id=174617265]
 script = ExtResource("1_pcwmf")
+bullet_scene = ExtResource("2_p70cs")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=909183150]
 self_modulate = Color(1, 1, 1, 0)
@@ -98,5 +101,14 @@ target_position = Vector2(400, 0)
 [node name="GaspSound" type="AudioStreamPlayer2D" parent="." unique_id=1752755850]
 stream = SubResource("AudioStreamRandomizer_pcwmf")
 
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=1118346970]
+stream = ExtResource("7_evswx")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=95809046]
 libraries/ = SubResource("AnimationLibrary_ay68w")
+
+[node name="ShooterTimer" type="Timer" parent="." unique_id=1626800188]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="ShooterTimer" to="." method="_on_shooter_timer_timeout"]
