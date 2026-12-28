@@ -20,6 +20,3 @@ shape = SubResource("CapsuleShape2D_2vina")
 
 [node name="NavAgent" type="NavigationAgent2D" parent="." unique_id=845315846]
 debug_enabled = true
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=843796706]
-zoom = Vector2(0.6, 0.6)

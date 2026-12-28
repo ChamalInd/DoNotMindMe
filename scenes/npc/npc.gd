@@ -21,9 +21,9 @@ func _ready() -> void:
 		return
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("set_target"):
-		nav_agent.target_position = get_global_mouse_position()
+#func _unhandled_input(event: InputEvent) -> void:
+#	if event.is_action_pressed("set_target"):
+#		nav_agent.target_position = get_global_mouse_position()
 		
 		
 func _physics_process(delta: float) -> void:
@@ -50,7 +50,6 @@ func process_patroling() -> void:
 	
 	navigate_to_patrol_point()
 		
-	
 
 func process_behaviour() -> void:
 	match _current_state:
