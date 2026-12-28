@@ -6,7 +6,7 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dovo2"]
 radius = 11.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1791670739]
+[node name="Player" type="CharacterBody2D" unique_id=1791670739 groups=["player"]]
 script = ExtResource("1_dovo2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1419860982]

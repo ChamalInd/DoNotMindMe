@@ -24,6 +24,10 @@ window/size/window_height_override=1240
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="uid://bmj05qg3kbmrp"
+
 [input]
 
 set_target={

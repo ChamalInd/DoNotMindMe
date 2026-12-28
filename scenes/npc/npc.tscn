@@ -20,3 +20,14 @@ shape = SubResource("CapsuleShape2D_2vina")
 
 [node name="NavAgent" type="NavigationAgent2D" parent="." unique_id=845315846]
 debug_enabled = true
+
+[node name="PlayerDetect" type="RayCast2D" parent="." unique_id=1960997052]
+target_position = Vector2(400, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1605886976]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=882151035]
+top_level = true
+offset_right = 47.0
+offset_bottom = 23.0
+text = "0000"
