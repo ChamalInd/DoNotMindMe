@@ -40,7 +40,7 @@ position = Vector2(215, 233)
 patrol_points = NodePath("../PatrolPoints")
 
 [node name="Player" parent="." unique_id=1791670739 instance=ExtResource("3_i166f")]
-position = Vector2(545, 414)
+position = Vector2(1242, 1258)
 
 [node name="PatrolPoints" type="Node2D" parent="." unique_id=1776369406]
 

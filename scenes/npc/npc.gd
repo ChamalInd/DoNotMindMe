@@ -2,12 +2,13 @@ extends Area2D
 
 enum EnemyState { Patrolling, Searching, Chasing }
 
-@export var speed: float = 120.0
+@export var speed: float = 80.0
 @export var patrol_points: Node2D
 
 @onready var player_detect: RayCast2D = $PlayerDetect
 @onready var nav_agent: NavigationAgent2D = $NavAgent
 @onready var label: Label = $CanvasLayer/Label
+@onready var gasp_sound: AudioStreamPlayer2D = $GaspSound
 
 
 var _patrol_points: Array[Vector2] = []
@@ -36,12 +37,14 @@ func _ready() -> void:
 		
 		
 func _physics_process(delta: float) -> void:
+	detect_player()
 	process_behaviour()
 	update_movement(delta)
 	update_raycast()
 	
 	label.text = "See pl: %s\n" % can_see_player()
-	label.text += "FOV: %.1f" % fov_angle()
+	label.text += "FOV: %.1f\n" % fov_angle()
+	label.text += "State: %s" % EnemyState.keys()[_current_state]
 
 
 func update_raycast() -> void:
@@ -62,20 +65,35 @@ func navigate_to_patrol_point() -> void:
 	_patrol_index = (_patrol_index + 1) % _patrol_points.size()
 	
 
+func detect_player() -> void:
+	if can_see_player():
+		change_state(EnemyState.Chasing)
+	elif _current_state == EnemyState.Chasing:
+		change_state(EnemyState.Searching)
+
+
 func process_patroling() -> void:
 	if not nav_agent.is_navigation_finished(): return
 	
 	navigate_to_patrol_point()
+
+
+func process_searching() -> void:
+	if nav_agent.is_navigation_finished(): 
+		change_state(EnemyState.Patrolling)
 		
+		
+func process_chasing() -> void:
+	nav_agent.target_position = _player_ref.global_position
 
 func process_behaviour() -> void:
 	match _current_state:
 		EnemyState.Patrolling:
 			process_patroling()
 		EnemyState.Searching:
-			pass
+			process_searching()
 		EnemyState.Chasing:
-			pass
+			process_chasing()
 
 
 func can_see_player() -> bool:
@@ -87,3 +105,11 @@ func fov_angle() -> float:
 	var atp: float = transform.x.angle_to(dir)
 	
 	return rad_to_deg(atp)
+	
+
+func change_state(new_state: EnemyState) -> void:
+	if new_state == _current_state: return
+	
+	_current_state = new_state
+	if _current_state == EnemyState.Chasing:
+		gasp_sound.play()
