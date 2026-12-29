@@ -15,5 +15,7 @@ func setup_bullet(target: Vector2) -> void:
 	rotation = _velocity.angle()
 
 
-func _on_body_entered(_body: Node2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
 	queue_free()
+	if body is Player:
+		SignalHub.emit_game_over()

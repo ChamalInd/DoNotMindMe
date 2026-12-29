@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cc5cwdles1sw4"]
+
+[ext_resource type="Script" uid="uid://bunhonik46a4u" path="res://scenes/game_ui/game_ui.gd" id="1_1i64n"]
+[ext_resource type="Texture2D" uid="uid://cilxv8b31m6wu" path="res://assets/images/pill2.png" id="1_sq0em"]
+[ext_resource type="LabelSettings" uid="uid://6yqusr4svw7o" path="res://resources/ui_label.tres" id="3_najyh"]
+[ext_resource type="FontFile" uid="uid://bmj05qg3kbmrp" path="res://assets/fonts/TitanOne-Regular.ttf" id="4_2cwxn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8qcbp"]
+font = ExtResource("4_2cwxn")
+font_size = 52
+
+[sub_resource type="LabelSettings" id="LabelSettings_hk0ve"]
+font = ExtResource("4_2cwxn")
+font_size = 32
+
+[node name="GameUI" type="Control" unique_id=1027791776]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1i64n")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1090763647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=583442705]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=239589638]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_sq0em")
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1113182291]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "0 / 8"
+label_settings = ExtResource("3_najyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="MarginContainer" unique_id=855554645]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "000 s"
+label_settings = ExtResource("3_najyh")
+
+[node name="ExitLabel" type="Label" parent="MarginContainer" unique_id=1636511103]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "Go To Exit!"
+label_settings = ExtResource("3_najyh")
+
+[node name="GameOver" type="PanelContainer" parent="." unique_id=876250332]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOver" unique_id=361006283]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="GameOver/VBoxContainer" unique_id=287659077]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Game Over!"
+label_settings = SubResource("LabelSettings_8qcbp")
+horizontal_alignment = 1
+
+[node name="OverLbl" type="Label" parent="GameOver/VBoxContainer" unique_id=1823708870]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Time Spent: 0.02s"
+label_settings = SubResource("LabelSettings_hk0ve")
+horizontal_alignment = 1

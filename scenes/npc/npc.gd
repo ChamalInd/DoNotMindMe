@@ -27,8 +27,9 @@ const FOV_ANGLES: Dictionary[EnemyState, float] = {
 
 var _patrol_points: Array[Vector2] = []
 var _current_state: EnemyState = EnemyState.Patrolling
-var _patrol_index: int = 0
+var _patrol_index: int = -1
 var _player_ref: Player
+var _reverse: bool = false
 
 func _ready() -> void:
 	for item in patrol_points.get_children():
@@ -71,8 +72,17 @@ func update_movement(delta: float) -> void:
 		
 		
 func navigate_to_patrol_point() -> void:
+	if _patrol_index == _patrol_points.size():
+		_reverse = true
+		_patrol_index -= 1
+	elif _patrol_index == -1: 
+		_reverse = false
+		_patrol_index += 1
+	
 	nav_agent.target_position = _patrol_points[_patrol_index]
-	_patrol_index = (_patrol_index + 1) % _patrol_points.size()
+	
+	if _reverse: _patrol_index -= 1
+	else: _patrol_index += 1
 	
 
 func detect_player() -> void:
@@ -144,3 +154,8 @@ func shoot() -> void:
 func _on_shooter_timer_timeout() -> void:
 	shooter_timer.wait_time = randf_range(1.5, 3.0)
 	shoot()
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is Player:
+		SignalHub.emit_game_over()

@@ -93,10 +93,9 @@ offset = Vector2(10, 0)
 shape = SubResource("CapsuleShape2D_2vina")
 
 [node name="NavAgent" type="NavigationAgent2D" parent="." unique_id=845315846]
-debug_enabled = true
 
 [node name="PlayerDetect" type="RayCast2D" parent="." unique_id=1960997052]
-target_position = Vector2(400, 0)
+target_position = Vector2(300, 0)
 
 [node name="GaspSound" type="AudioStreamPlayer2D" parent="." unique_id=1752755850]
 stream = SubResource("AudioStreamRandomizer_pcwmf")
@@ -111,4 +110,5 @@ libraries/ = SubResource("AnimationLibrary_ay68w")
 wait_time = 2.0
 autostart = true
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="ShooterTimer" to="." method="_on_shooter_timer_timeout"]

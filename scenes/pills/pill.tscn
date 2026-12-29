@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://deusftcvlc0qy"]
+
+[ext_resource type="Script" uid="uid://bor8alrvf1pyn" path="res://scenes/pills/pill.gd" id="1_0dyu8"]
+[ext_resource type="Texture2D" uid="uid://cilxv8b31m6wu" path="res://assets/images/pill2.png" id="1_88kmg"]
+[ext_resource type="AudioStream" uid="uid://bsf0uuls5bte0" path="res://assets/sounds/sfx_sounds_powerup1.wav" id="2_l1mk0"]
+[ext_resource type="AudioStream" uid="uid://cwky4w1ie01iw" path="res://assets/sounds/sfx_sounds_powerup2.wav" id="3_0dyu8"]
+[ext_resource type="AudioStream" uid="uid://dnj22c5npupyl" path="res://assets/sounds/sfx_sounds_powerup4.wav" id="4_f7td1"]
+[ext_resource type="AudioStream" uid="uid://drx87ol4c6u35" path="res://assets/sounds/sfx_sounds_powerup3.wav" id="5_12l5f"]
+[ext_resource type="AudioStream" uid="uid://csdcqm7lcrcji" path="res://assets/sounds/sfx_sounds_powerup5.wav" id="6_lty2n"]
+[ext_resource type="AudioStream" uid="uid://uvt5wrixupbg" path="res://assets/sounds/sfx_sounds_powerup6.wav" id="7_iuy36"]
+[ext_resource type="AudioStream" uid="uid://cgluav68xlkyg" path="res://assets/sounds/sfx_sounds_powerup7.wav" id="8_cncyr"]
+[ext_resource type="AudioStream" uid="uid://bus1vr1fq3sx2" path="res://assets/sounds/sfx_sounds_powerup8.wav" id="9_jaskw"]
+[ext_resource type="AudioStream" uid="uid://bg20i1qyymy67" path="res://assets/sounds/sfx_sounds_powerup9.wav" id="10_voteh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qkmgm"]
+radius = 5.6568327
+height = 24.04543
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_88kmg"]
+streams_count = 9
+stream_0/stream = ExtResource("2_l1mk0")
+stream_1/stream = ExtResource("3_0dyu8")
+stream_2/stream = ExtResource("4_f7td1")
+stream_3/stream = ExtResource("5_12l5f")
+stream_4/stream = ExtResource("6_lty2n")
+stream_5/stream = ExtResource("7_iuy36")
+stream_6/stream = ExtResource("8_cncyr")
+stream_7/stream = ExtResource("9_jaskw")
+stream_8/stream = ExtResource("10_voteh")
+
+[node name="Pill" type="Area2D" unique_id=638857345 groups=["pills"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_0dyu8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1241325564]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_88kmg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1973627948]
+rotation = 0.7826487
+shape = SubResource("CapsuleShape2D_qkmgm")
+
+[node name="CollectSound" type="AudioStreamPlayer2D" parent="." unique_id=1926035513]
+stream = SubResource("AudioStreamRandomizer_88kmg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="CollectSound" to="." method="_on_collect_sound_finished"]
